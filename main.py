@@ -25,8 +25,10 @@ def run_chain(config: SystemConfig, snr_db: float,
     mod = Modulator(config.modulation)
     rg = ResourceGrid(config)
     ofdm = OFDMCore(config)
-    est = ChannelEstimator(config, rg)
+    est = ChannelEstimator(config, rg)   # важно: передаём rg вторым аргументом
     eq = Equalizer(config)
+    num_bits = len(rg.data_positions) * mod.bits_per_symbol 
+    bits = np.random.randint(0, 2, num_bits)
 
     # TX
     bits = np.random.randint(0, 2, config.num_bits)
@@ -90,6 +92,7 @@ def save_ber_plot(config: SystemConfig):
     ax.set_ylabel("BER")
     ax.set_title(f"BER vs SNR ({config.modulation})")
     ax.grid(True, which="both", linestyle="--", alpha=0.5)
+    ax.set_ylim(1e-5, 1.0)
     ax.legend()
 
     out = RESULTS_DIR / "ber_curves.png"
@@ -117,6 +120,7 @@ def save_constellation_plots(config: SystemConfig, snr_db: float = 15.0):
         ax.set_aspect("equal")
         ax.set_xlim(-1.8, 1.8)
         ax.set_ylim(-1.8, 1.8)
+        
 
         out = RESULTS_DIR / filename
         fig.tight_layout()
@@ -128,4 +132,4 @@ def save_constellation_plots(config: SystemConfig, snr_db: float = 15.0):
 if __name__ == "__main__":
     config = SystemConfig()
     save_ber_plot(config)
-    save_constellation_plots(config, snr_db=15.0)
+    save_constellation_plots(config, snr_db=30)

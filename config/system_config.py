@@ -19,7 +19,7 @@ class SystemConfig:
     
     # Канал
     channel_type: str = "TDL-A"   # TDL типа А
-    snr_db_range: tuple = (0, 30) # Диапазон SNR для BER-кривой
+    snr_db_range: tuple = (0, 30, 2) # Диапазон SNR для BER-кривой
     
     # Симуляция
     num_bits: int = 100_000       # Количество бит статистики BER

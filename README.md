@@ -17,10 +17,11 @@
 Запуск `python main.py` сохраняет графики в папку `results/`:
 
 ### BER vs SNR
-![Constellation before equalizer](results/constellation_before_eq.png?v=2)
+![BER vs SNR](results/ber_curves.png?v=2)
 
 ### Созвездие до эквалайзера
+![Constellation before equalizer](results/constellation_before_eq.png?v=2)
 ![Constellation after equalizer](results/constellation_after_eq.png?v=2)
 
 ### Созвездие после эквалайзера
-![BER vs SNR](results/ber_curves.png?v=2)
+![Constellation after equalizer](results/constellation_after_eq.png?v=2)

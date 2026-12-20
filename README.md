@@ -21,7 +21,6 @@
 
 ### Созвездие до эквалайзера
 ![Constellation before equalizer](results/constellation_before_eq.png?v=2)
-![Constellation after equalizer](results/constellation_after_eq.png?v=2)
 
 ### Созвездие после эквалайзера
 ![Constellation after equalizer](results/constellation_after_eq.png?v=2)
